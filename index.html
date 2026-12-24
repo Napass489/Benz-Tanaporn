@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benz Tanaporn — ช่องทางการติดต่อร้าน</title>
+
+  <!-- Google Fonts: Prompt (Clean Thai & Latin typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+            brand: ['Prompt', 'sans-serif'],
+          },
+          colors: {
+            earth: {
+              bg: '#faf8f1',
+              border: '#c8d9b4',
+              sand: '#f3efe4',
+              green: '#3d5224',
+              blue: '#365b78',
+              yellow: '#7d6021',
+              brown: '#6b4f3b',
+              ink: '#2d3723',
+              muted: '#5f6356',
+            },
+          },
+          boxShadow: {
+            card: '0 10px 24px -10px rgba(61, 82, 36, 0.14), 0 2px 8px -2px rgba(61, 82, 36, 0.06)',
+            pill: '0 4px 12px -2px rgba(107, 79, 59, 0.12)',
+            btnGreen: '0 6px 14px -3px rgba(61, 82, 36, 0.30)',
+            btnBlue: '0 6px 14px -3px rgba(54, 91, 120, 0.30)',
+            btnYellow: '0 6px 14px -3px rgba(125, 96, 33, 0.30)',
+            btnBrown: '0 6px 14px -3px rgba(107, 79, 59, 0.30)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles: Exact 4-Swatch Palette (Green+Cream, Green+Blue, Green+Yellow, Green+Brown) -->
+  <style>
+    :root {
+      --bg-base: #faf8f1;
+      --card-border: #c8d9b4;
+      --divider-color: #e4e8da;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #2d3723;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Soft ambient background derived directly from the 4 reference swatches */
+    .shop-bg {
+      background-color: #faf8f1;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(218, 230, 201, 0.78) 0%, rgba(250, 248, 241, 0) 48%),
+        radial-gradient(circle at 100% 6%, rgba(216, 234, 244, 0.74) 0%, rgba(250, 248, 241, 0) 48%),
+        radial-gradient(circle at 8% 96%, rgba(242, 228, 182, 0.68) 0%, rgba(250, 248, 241, 0) 48%),
+        radial-gradient(circle at 96% 94%, rgba(230, 217, 206, 0.68) 0%, rgba(250, 248, 241, 0) 48%);
+    }
+
+    /* Brand title gradient (Deep Olive Green to Calm Slate Blue) */
+    .brand-gradient-text {
+      background: linear-gradient(90deg, #3d5224 0%, #365b78 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Warm cream-sage rounded card surface (Green + Cream swatch) */
+    .earth-card {
+      background: rgba(252, 251, 245, 0.95);
+      border: 1.5px solid var(--card-border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Button gradients matching the 4 reference swatch accent tones */
+    .btn-green {
+      background: linear-gradient(135deg, #526e35 0%, #3d5224 100%);
+    }
+    .btn-yellow {
+      background: linear-gradient(135deg, #9a772a 0%, #7d6021 100%);
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, #477496 0%, #365b78 100%);
+    }
+    .btn-brown {
+      background: linear-gradient(135deg, #826149 0%, #6b4f3b 100%);
+    }
+
+    /* Pastel swatch CTA buttons matching the 4 attached color palettes */
+    .btn-swatch-green {
+      background: linear-gradient(135deg, #e2edd2 0%, #d4e3bc 100%);
+      border: 1px solid #bfd3a3;
+      color: #3f5426;
+      box-shadow: 0 4px 10px -2px rgba(63, 84, 38, 0.16);
+    }
+    .btn-swatch-yellow {
+      background: linear-gradient(135deg, #f8edc6 0%, #efe0ad 100%);
+      border: 1px solid #e0cb8c;
+      color: #7f5f1e;
+      box-shadow: 0 4px 10px -2px rgba(127, 95, 30, 0.16);
+    }
+    .btn-swatch-blue {
+      background: linear-gradient(135deg, #e0eff8 0%, #cfe4f0 100%);
+      border: 1px solid #b4d3e5;
+      color: #335b79;
+      box-shadow: 0 4px 10px -2px rgba(51, 91, 121, 0.16);
+    }
+    .btn-swatch-brown {
+      background: linear-gradient(135deg, #ede1d7 0%, #e1d1c4 100%);
+      border: 1px solid #cfb9a8;
+      color: #6a4c38;
+      box-shadow: 0 4px 10px -2px rgba(106, 76, 56, 0.16);
+    }
+
+    /* Standalone channel button-card interaction */
+    .channel-card-btn {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      touch-action: manipulation;
+    }
+    .channel-card-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.985);
+    }
+    .channel-card-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Music disc gentle spin when playing */
+    @keyframes slowSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .is-playing .music-disc {
+      animation: slowSpin 7s linear infinite;
+    }
+
+    /* Floating musical notes particle animation around the spinning disc */
+    @keyframes floatNoteLeft {
+      0% {
+        opacity: 0;
+        transform: translate(0, 4px) scale(0.65) rotate(-8deg);
+      }
+      22% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-18px, -30px) scale(1.1) rotate(-20deg);
+      }
+    }
+    @keyframes floatNoteCenter {
+      0% {
+        opacity: 0;
+        transform: translate(0, 4px) scale(0.7) rotate(0deg);
+      }
+      25% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(4px, -36px) scale(1.15) rotate(14deg);
+      }
+    }
+    @keyframes floatNoteRight {
+      0% {
+        opacity: 0;
+        transform: translate(0, 6px) scale(0.65) rotate(8deg);
+      }
+      24% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(18px, -28px) scale(1.08) rotate(22deg);
+      }
+    }
+
+    .music-notes-fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .music-note {
+      position: absolute;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+      user-select: none;
+    }
+    .music-note.note-1 {
+      top: 2px;
+      left: 6px;
+      color: #5b7a40;
+    }
+    .music-note.note-2 {
+      top: -2px;
+      left: 20px;
+      color: #467496;
+    }
+    .music-note.note-3 {
+      top: 4px;
+      right: 4px;
+      color: #b58d35;
+    }
+    .music-note.note-4 {
+      top: 10px;
+      left: 14px;
+      color: #7d5f47;
+      font-size: 11px;
+    }
+
+    .is-playing .music-note.note-1 {
+      animation: floatNoteLeft 2.2s ease-out infinite;
+    }
+    .is-playing .music-note.note-2 {
+      animation: floatNoteCenter 2.5s ease-out 0.65s infinite;
+    }
+    .is-playing .music-note.note-3 {
+      animation: floatNoteRight 2.3s ease-out 1.25s infinite;
+    }
+    .is-playing .music-note.note-4 {
+      animation: floatNoteLeft 2.7s ease-out 1.75s infinite;
+    }
+
+    /* Non-blocking Watermark Layer (does not block taps or text legibility) */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background-repeat: repeat;
+      background-size: 260px auto;
+      background-position: center;
+      mix-blend-mode: multiply;
+    }
+    .watermark-layer.active {
+      opacity: 0.14;
+    }
+
+    /* Friendly Toast Message Box */
+    .toast-box {
+      transform: translate(-50%, 16px);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+    .toast-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .toast-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    /* Subtle scrollbar styling for Admin Panel modal */
+    .admin-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .admin-scroll::-webkit-scrollbar-thumb {
+      background-color: #d6cbb9;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="shop-bg min-h-screen antialiased selection:bg-[#dae6c9] selection:text-[#3d5224]">
+  <!-- Non-blocking watermark overlay (activated only when watermark URL is configured) -->
+  <div id="watermarkLayer" class="watermark-layer" aria-hidden="true"></div>
+
+  <!-- Main Responsive Container: Ends cleanly right after the Admin Hours Card (no bottom nav or spacer) -->
+  <main class="relative z-10 w-full max-w-xl md:max-w-2xl mx-auto px-3.5 sm:px-6 py-4 sm:py-7 flex flex-col gap-4 sm:gap-5">
+
+    <!-- ==================== 1. SHOP HEADER CARD ==================== -->
+    <header
+      class="earth-card rounded-[26px] shadow-card px-3.5 py-3 sm:px-5 sm:py-4 flex items-center justify-between gap-2.5 sm:gap-3"
+      aria-label="ข้อมูลร้าน Benz Tanaporn"
+    >
+      <!-- Left: Circular Logo + Brand Name + OPEN Badge + Tagline -->
+      <div class="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+        <!-- Circular Logo Slot -->
+        <div class="relative shrink-0" style="width: 54px; height: 54px;">
+          <div
+            class="w-full h-full rounded-full overflow-hidden border-2 border-[#cfc3b1] bg-[#f2efe6] shadow-sm flex items-center justify-center"
+          >
+            <!-- Real shop logo image -->
+            <img
+              id="shopLogoImg"
+              alt="โลโก้ร้าน Benz Tanaporn"
+              class="hidden w-full h-full object-cover"
+            />
+            <!-- Clean Natural-tone SVG fallback if image fails to load -->
+            <svg
+              id="shopLogoFallback"
+              viewBox="0 0 64 64"
+              class="w-full h-full"
+              role="img"
+              aria-label="โลโก้สำรองร้าน Benz Tanaporn"
+            >
+              <defs>
+                <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e2ecd5" />
+                  <stop offset="100%" stop-color="#dcebf4" />
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="32" fill="url(#logoBg)" />
+              <text
+                x="32"
+                y="38"
+                text-anchor="middle"
+                font-family="Prompt, sans-serif"
+                font-weight="700"
+                font-size="20"
+                fill="#3a6482"
+              >
+                BT
+              </text>
+            </svg>
+          </div>
+          <!-- Small sage-sky verified accent badge at bottom-right -->
+          <span
+            class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-gradient-to-br from-[#648249] to-[#4b7a9c] border-2 border-white flex items-center justify-center shadow-sm"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 16 16" class="w-2.5 h-2.5 text-white fill-none stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 8.5l3 3 6-6.5" />
+            </svg>
+          </span>
+        </div>
+
+        <!-- Brand Title, OPEN pill, and Shop Tagline -->
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h1
+              id="shopNameHeading"
+              class="font-brand font-bold text-[19px] sm:text-[22px] leading-tight tracking-tight brand-gradient-text break-words"
+            >
+              Benz Tanaporn
+            </h1>
+            <span
+              id="shopOpenBadge"
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-[#dae6c9] text-[#3d5224] border border-[#bfd2a5] shrink-0"
+            >
+              <span id="shopOpenDot" class="w-1.5 h-1.5 rounded-full bg-[#3d5224]"></span>
+              <span id="shopOpenText">OPEN</span>
+            </span>
+          </div>
+          <p
+            id="shopTagline"
+            class="mt-1 text-[12px] sm:text-[13px] text-earth-muted leading-snug break-words"
+          >
+            พร้อมบริการด้วยใจ 24 ชั่วโมง ดูแลทุกรายละเอียด
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Discreet Direct Admin Button + Circular Music Toggle Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Direct Admin Panel Trigger -->
+        <button
+          id="openAdminBtn"
+          type="button"
+          class="w-10 h-10 rounded-full bg-[#f2efe6] hover:bg-[#e8e2d5] border border-[#dcd2c3] text-earth-brown flex items-center justify-center shadow-sm transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4b7a9c]"
+          aria-label="เปิดระบบหลังบ้านเพื่อแก้ไขข้อมูลร้าน"
+          title="ระบบหลังบ้าน (แก้ไขข้อมูล)"
+        >
+          <svg viewBox="0 0 24 24" class="w-5 h-5 fill-none stroke-current" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+
+        <!-- Circular Music Toggle Button (Uses shop logo + floating musical notes when playing) -->
+        <button
+          id="musicToggleBtn"
+          type="button"
+          class="relative shrink-0 rounded-full p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4b7a9c] active:scale-95 transition-transform"
+          style="width: 50px; height: 50px;"
+          aria-label="เปิดหรือปิดเพลงพื้นหลังร้าน Benz Tanaporn"
+          aria-pressed="false"
+        >
+          <!-- Floating Musical Notes Effect (animates when .is-playing is active) -->
+          <span class="music-notes-fx" aria-hidden="true">
+            <span class="music-note note-1">♪</span>
+            <span class="music-note note-2">♫</span>
+            <span class="music-note note-3">♩</span>
+            <span class="music-note note-4">♪</span>
+          </span>
+
+          <span
+            class="music-disc relative block w-full h-full rounded-full overflow-hidden border-2 border-[#c6d6c0] bg-[#eef3e8] shadow-sm flex items-center justify-center"
+          >
+            <img
+              id="musicCoverImg"
+              alt="ปกแผ่นเสียงร้าน Benz Tanaporn"
+              class="hidden w-full h-full object-cover"
+            />
+            <!-- Subtle vinyl spindle ring over logo image so it reads clearly as a spinning record -->
+            <span
+              class="pointer-events-none absolute w-3 h-3 rounded-full bg-white/85 border border-[#8a6b52]/50 shadow-xs"
+              aria-hidden="true"
+            ></span>
+            <!-- Clean disc SVG fallback if logo/cover fails to load -->
+            <svg
+              id="musicCoverFallback"
+              viewBox="0 0 64 64"
+              class="w-full h-full"
+              role="img"
+              aria-label="ปุ่มเพลงพื้นหลัง"
+            >
+              <defs>
+                <linearGradient id="discBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e2ecd5" />
+                  <stop offset="50%" stop-color="#dcebf4" />
+                  <stop offset="100%" stop-color="#f4e6bb" />
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="32" fill="url(#discBg)" />
+              <circle cx="32" cy="32" r="19" fill="#6e533e" opacity="0.20" />
+              <circle cx="32" cy="32" r="10" fill="#ffffff" opacity="0.92" />
+              <circle cx="32" cy="32" r="3.8" fill="#a88635" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Hidden HTML5 Audio Element (plays direct MP3/WAV if configured in Admin Panel) -->
+      <audio id="bgmAudio" loop preload="auto" playsinline></audio>
+      <!-- Hidden YouTube Player Container (1x1px off-visual so iOS/iPadOS Safari permits audio on tap) -->
+      <div
+        id="ytPlayerHost"
+        aria-hidden="true"
+        style="position:fixed;bottom:0;right:0;width:1px;height:1px;opacity:0.01;pointer-events:none;overflow:hidden;z-index:-1;"
+      >
+        <div id="ytPlayerMount"></div>
+      </div>
+    </header>
+
+    <!-- ==================== 2. BANNER SECTION (Compact Height) ==================== -->
+    <section
+      class="earth-card rounded-[24px] shadow-card overflow-hidden"
+      aria-label="แบนเนอร์ร้าน Benz Tanaporn"
+    >
+      <div class="relative w-full bg-[#efeae0]">
+        <img
+          id="shopBannerImg"
+          alt="แบนเนอร์ร้าน Benz Tanaporn"
+          class="hidden w-full h-[136px] sm:h-[176px] md:h-[196px] object-cover block"
+        />
+        <!-- Fallback Banner if banner URL cannot be loaded -->
+        <div
+          id="shopBannerFallback"
+          class="w-full py-6 sm:py-8 px-6 text-center bg-gradient-to-r from-[#e2ecd5] via-[#dcebf4] to-[#f4e6bb]"
+        >
+          <p class="text-xs font-semibold text-earth-brown tracking-wide uppercase">Official Store</p>
+          <h2 class="mt-0.5 text-xl sm:text-2xl font-bold brand-gradient-text">Benz Tanaporn</h2>
+          <p class="mt-0.5 text-xs sm:text-sm text-earth-muted">แตะเลือกช่องทางการติดต่อด้านล่างได้ทันที</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SEPARATE CONTACT CHANNEL BUTTONS ==================== -->
+    <section aria-label="ช่องทางการติดต่อร้าน">
+      <div id="contactChannelList" class="flex flex-col gap-3" role="list">
+        <!-- Rendered dynamically as standalone button-cards from shopConfig.channels -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. ADMIN OPERATING HOURS CARD ==================== -->
+    <section
+      class="earth-card rounded-[24px] shadow-card px-4 py-4 sm:px-5 sm:py-4.5"
+      aria-labelledby="adminHoursHeading"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Left: Clock Icon + Heading + Operating Hours -->
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div
+            class="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#f2efe6] border border-[#e0d8c8] flex items-center justify-center"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 32 32" class="w-7 h-7">
+              <circle cx="16" cy="16" r="12.5" fill="#ffffff" stroke="#7c5f48" stroke-width="2" />
+              <line x1="16" y1="16" x2="16" y2="9.5" stroke="#3e3a32" stroke-width="2" stroke-linecap="round" />
+              <line x1="16" y1="16" x2="11" y2="16" stroke="#3e3a32" stroke-width="2" stroke-linecap="round" />
+              <circle cx="16" cy="16" r="1.6" fill="#b58d35" />
+            </svg>
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <h3
+              id="adminHoursHeading"
+              class="text-[15px] sm:text-base font-bold text-earth-ink leading-snug"
+            >
+              เวลาทำการแอดมิน
+            </h3>
+            <p
+              id="adminHoursText"
+              class="mt-0.5 text-[12.5px] sm:text-[13.5px] text-earth-muted leading-snug break-words"
+            >
+              เปิดบริการทุกวัน 09:00 - รอยืนยันเวลาปิด
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Soft Sage Green Status Pill (Matches Green + Cream Swatch) -->
+        <div class="flex items-center justify-start sm:justify-end shrink-0 pl-14 sm:pl-0">
+          <span
+            id="adminStatusBadge"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] sm:text-[13px] font-semibold bg-[#dae6c9] text-[#3d5224] border border-[#bfd2a5] whitespace-nowrap"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-[#3d5224] shrink-0"></span>
+            <span id="adminStatusText">กำลังเปิดให้บริการ</span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DIRECT-EDIT ADMIN PANEL MODAL (ระบบหลังบ้าน) ==================== -->
+  <div
+    id="adminModalBackdrop"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#26211c]/55 backdrop-blur-xs p-3 sm:p-5"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminModalTitle"
+  >
+    <div
+      class="w-full max-w-2xl max-h-[90vh] bg-[#fdfcf9] border border-[#d8cbb8] rounded-[26px] shadow-2xl flex flex-col overflow-hidden"
+    >
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-gradient-to-r from-[#e8f0de] via-[#e4eff6] to-[#f6eccd] border-b border-[#e2dacd] flex items-center justify-between gap-3">
+        <div>
+          <h2 id="adminModalTitle" class="text-lg font-bold text-earth-ink">
+            ระบบหลังบ้าน — แก้ไขข้อมูลร้าน
+          </h2>
+          <p id="adminSyncStatus" class="text-xs text-earth-muted mt-0.5">
+            แก้ไขข้อความ นำเข้ารูปจากคลัง ลิงก์ และช่องทางติดต่อได้โดยตรง
+          </p>
+        </div>
+        <button
+          id="closeAdminBtn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-white hover:bg-[#f2ebe0] border border-[#ddd0bc] text-earth-brown flex items-center justify-center transition-colors"
+          aria-label="ปิดหน้าต่างระบบหลังบ้าน"
+        >
+          <svg viewBox="0 0 24 24" class="w-5 h-5 fill-none stroke-current" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="admin-scroll overflow-y-auto px-5 py-4 space-y-5 flex-1">
+        <!-- Section A: Shop Info & Media URLs -->
+        <div class="bg-white rounded-2xl border border-[#e6dccb] p-4 space-y-3.5">
+          <h3 class="text-sm font-bold text-earth-green flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#4a6634]"></span>
+            ข้อมูลร้าน รูปภาพ และเสียงเพลง
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label for="editShopName" class="block text-xs font-semibold text-earth-brown mb-1">ชื่อร้าน</label>
+              <input
+                id="editShopName"
+                type="text"
+                class="w-full px-3 py-2 rounded-xl border border-[#dcd0be] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b7a9c]"
+              />
+            </div>
+
+            <div>
+              <label for="editOpenBadge" class="block text-xs font-semibold text-earth-brown mb-1">ป้ายสถานะด้านบน</label>
+              <input
+                id="editOpenBadge"
+                type="text"
+                placeholder="OPEN"
+                class="w-full px-3 py-2 rounded-xl border border-[#dcd0be] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b7a9c]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="editTagline" class="block text-xs font-semibold text-earth-brown mb-1">ข้อความแนะนำร้าน</label>
+            <input
+              id="editTagline"
+              type="text"
+              class="w-full px-3 py-2 rounded-xl border border-[#dcd0be] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b7a9c]"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="editLogoSrc" class="block text-xs font-semibold text-earth-brown mb-1">รูปโลโก้ร้าน (URL หรือนำเข้าจากคลัง)</label>
+              <div class="flex items-center gap-1.5">
+                <input
+                  id="editLogoSrc"
+                  type="text"
+                  placeholder="https://... หรือกดปุ่มเลือกรูป"
+                  class="min-w-0 flex-1 px-3 py-2 rounded-xl border border-[#dcd0be] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b7a9c]"
+                />
+                <label class="shrink-0 cursor-pointer px-2.5 py-2 rounded-xl bg-[#e4eed8] hover:bg-[#d7e5c6] text-[#425e2e] text-xs font-semibold transition-colors whitespace-nowrap">
+                  คลังรูป
+                  <input type="file" accept="image/*" class="hidden gallery-file-input" data-target="editLogoSrc" data-maxdim="320" data-alpha="true" />
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="editBannerSrc" class="block text-xs font-semibold text-earth-brown mb-1">รูปแบนเนอร์ (URL หรือนำเข้าจากคลัง)</label>
+              <div class="flex items-center gap-1.5">
+                <input
+                  id="editBannerSrc"
+                  type="text"
+                  placeholder="https://... หรือกดปุ่มเลือกรูป"
+                  class="min-w-0 flex-1 px-3 py-2 rounded-xl border border-[#dcd0be] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b7a9c]"
+                />
+                <label class="shrink-0 cursor-pointer px-2.5 py-2 rounded-xl bg-[#dcebf4] hover:bg-[#cde1ee] text-[#3a6482] text-xs font-semibold transition-colors whitespace-nowrap">
+                  คลังรูป
+                  <input type="file" accept="image/*" class="hidden gallery-file-input" data-target="editBannerSrc" data-maxdim="960" data-alpha="false" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="editAudioSrc" class="block text-xs font-semibold text-earth-brown mb-1">ลิงก์เพลง YouTube หรือไฟล์ MP3/WAV (ว่างไว้ = ดนตรีในตัว)</label>
+              <input
+                id="editAudioSrc"
+                type="url"
+                placeholder="https://www.youtube.com/watch?v=... หรือ .mp3"
+                class="w-full px-3 py-2 rounded-xl border border-[#dcd0be] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b7a9c]"
+              />
+            </div>
+
+            <div>
+              <label for="editMusicCoverSrc" class="block text-xs font-semibold text-earth-brown mb-1">รูปในแผ่นเสียง (ว่างไว้ = ใช้รูปเดียวกับโลโก้)</label>
+              <div class="flex items-center gap-1.5">
+                <input
+                  id="editMusicCoverSrc"
+                  type="text"
+                  placeholder="ปล่อยว่างเพื่อใช้รูปโลโก้ร้าน"
+                  class="min-w-0 flex-1 px-3 py-2 rounded-xl border border-[#dcd0be] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b7a9c]"
+                />
+                <label class="shrink-0 cursor-pointer px-2.5 py-2 rounded-xl bg-[#f4e6bb] hover:bg-[#ebd89f] text-[#7c601f] text-xs font-semibold transition-colors whitespace-nowrap">
+                  คลังรูป
+                  <input type="file" accept="image/*" class="hidden gallery-file-input" data-target="editMusicCoverSrc" data-maxdim="280" data-alpha="true" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="editHoursText" class="block text-xs font-semibold text-earth-brown mb-1">เวลาทำการแอดมิน</label>
+              <input
+                id="editHoursText"
+                type="text"
+                class="w-full px-3 py-2 rounded-xl border border-[#dcd0be] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b7a9c]"
+              />
+            </div>
+
+            <div>
+              <label for="editStatusText" class="block text-xs font-semibold text-earth-brown mb-1">ข้อความป้ายสถานะการ์ดล่าง</label>
+              <input
+                id="editStatusText"
+                type="text"
+                class="w-full px-3 py-2 rounded-xl border border-[#dcd0be] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b7a9c]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="editWatermarkSrc" class="block text-xs font-semibold text-earth-brown mb-1">รูปลายน้ำต้นฉบับ (URL หรือนำเข้าจากคลัง, ไม่บังคับ)</label>
+            <div class="flex items-center gap-1.5">
+              <input
+                id="editWatermarkSrc"
+                type="text"
+                placeholder="ปล่อยว่างหากไม่ต้องการแสดงลายน้ำ"
+                class="min-w-0 flex-1 px-3 py-2 rounded-xl border border-[#dcd0be] text-sm focus:outline-none focus:ring-2 focus:ring-[#4b7a9c]"
+              />
+              <label class="shrink-0 cursor-pointer px-2.5 py-2 rounded-xl bg-[#e8ddd3] hover:bg-[#dccdbe] text-[#6e533e] text-xs font-semibold transition-colors whitespace-nowrap">
+                คลังรูป
+                <input type="file" accept="image/*" class="hidden gallery-file-input" data-target="editWatermarkSrc" data-maxdim="420" data-alpha="true" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section B: Contact Channels Editor -->
+        <div class="bg-white rounded-2xl border border-[#e6dccb] p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-earth-blue flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#4b7a9c]"></span>
+              รายการปุ่มช่องทางการติดต่อ
+            </h3>
+            <button
+              id="addChannelBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-[#dcebf4] hover:bg-[#cde0ec] text-[#3a6482] text-xs font-semibold transition-colors"
+            >
+              + เพิ่มช่องทาง
+            </button>
+          </div>
+
+          <div id="adminChannelsEditor" class="space-y-3">
+            <!-- Dynamically populated editable channel rows -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="px-5 py-3.5 bg-[#f7f3eb] border-t border-[#e4d9c8] flex flex-wrap items-center justify-between gap-2.5">
+        <button
+          id="resetDefaultBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#f2ebe0] border border-[#d6c8b4] text-xs sm:text-sm font-semibold text-earth-brown transition-colors"
+        >
+          รีเซ็ตค่าเริ่มต้น
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="cancelAdminBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-white hover:bg-[#f2ebe0] border border-[#d6c8b4] text-xs sm:text-sm font-semibold text-earth-muted transition-colors"
+          >
+            ยกเลิก
+          </button>
+          <button
+            id="saveAdminBtn"
+            type="button"
+            class="px-5 py-2 rounded-xl btn-green text-white text-xs sm:text-sm font-semibold shadow-btnGreen hover:brightness-105 active:scale-95 transition-all"
+          >
+            บันทึกการแก้ไข
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friendly Toast Message Box (Replaces browser alert()) -->
+  <div
+    id="toastBox"
+    role="status"
+    aria-live="polite"
+    class="toast-box toast-hidden fixed bottom-5 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm px-4 py-3 rounded-2xl bg-white/95 border border-[#d7c8b2] shadow-card text-center text-[13px] text-earth-ink font-medium"
+  ></div>
+
+  <!-- Application Script (Includes Direct Admin Panel, Cloud Persistence via Firestore when available, and Auto-play Music on Tap) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    /**
+     * =========================================================================
+     * DEFAULT SHOP CONFIGURATION — Benz Tanaporn
+     * -------------------------------------------------------------------------
+     * สามารถแก้ไขข้อมูลทั้งหมดได้โดยตรงผ่านปุ่มฟันเฟือง (ระบบหลังบ้าน) มุมขวาบน
+     * =========================================================================
+     */
+    const THEME_STYLES = {
+      green: {
+        label: 'เขียว + ครีม (อบอุ่น มินิมอล)',
+        cardBg: 'bg-white/95',
+        cardBorder: 'border-[#e6e9df]',
+        titleColor: 'text-earth-ink',
+        badgeBg: 'bg-[#eef4e4] border border-[#dce8cb]',
+        badgeColor: 'text-[#3f5426]',
+        handleColor: 'text-[#435629]',
+        buttonClass: 'btn-swatch-green',
+        accentBorder: 'border-l-[#b7cf94]',
+      },
+      yellow: {
+        label: 'เขียว + เหลือง (สดชื่น ร่าเริง)',
+        cardBg: 'bg-white/95',
+        cardBorder: 'border-[#ece8db]',
+        titleColor: 'text-earth-ink',
+        badgeBg: 'bg-[#faf3da] border border-[#eee0b2]',
+        badgeColor: 'text-[#7f5f1e]',
+        handleColor: 'text-[#856422]',
+        buttonClass: 'btn-swatch-yellow',
+        accentBorder: 'border-l-[#e6cf8b]',
+      },
+      blue: {
+        label: 'เขียว + ฟ้า (สดใส สบายตา)',
+        cardBg: 'bg-white/95',
+        cardBorder: 'border-[#e2eaef]',
+        titleColor: 'text-earth-ink',
+        badgeBg: 'bg-[#ebf4fa] border border-[#d2e6f2]',
+        badgeColor: 'text-[#335b79]',
+        handleColor: 'text-[#37607E]',
+        buttonClass: 'btn-swatch-blue',
+        accentBorder: 'border-l-[#add1e6]',
+      },
+      brown: {
+        label: 'เขียว + น้ำตาล (ธรรมชาติ ดูแพง)',
+        cardBg: 'bg-white/95',
+        cardBorder: 'border-[#eae3dd]',
+        titleColor: 'text-earth-ink',
+        badgeBg: 'bg-[#f4ece6] border border-[#e3d3c6]',
+        badgeColor: 'text-[#6a4c38]',
+        handleColor: 'text-[#70523D]',
+        buttonClass: 'btn-swatch-brown',
+        accentBorder: 'border-l-[#d1bba9]',
+      },
+    };
+
+    const DEFAULT_SONG_LABEL = 'If You - Sukid458';
+    const DEFAULT_YT_PRIMARY_ID = 'j_MhMnoy90c';
+    const DEFAULT_YT_FALLBACK_ID = 'F3Sqn45bvcY';
+
+    const DEFAULT_CONFIG = {
+      shop: {
+        name: 'Benz Tanaporn',
+        openBadge: 'OPEN',
+        tagline: 'พร้อมบริการด้วยใจ 24 ชั่วโมง ดูแลทุกรายละเอียด',
+      },
+      assets: {
+        logoSrc: 'https://i.postimg.cc/tCnRJjJh/IMG-1011.jpg',
+        bannerSrc: 'https://i.postimg.cc/7ZvHTWJj/IMG-1010.jpg',
+        musicCoverSrc: '',
+        audioSrc: 'https://www.youtube.com/watch?v=j_MhMnoy90c',
+        cartDecorSrc: '',
+        watermarkSrc: '',
+      },
+      adminHours: {
+        hoursText: 'เปิดบริการทุกวัน 09:00 - รอยืนยันเวลาปิด',
+        statusText: 'กำลังเปิดให้บริการ',
+      },
+      channels: [
+        {
+          id: 'vbloxfruit',
+          badgeText: 'BF',
+          iconSrc: 'https://i.postimg.cc/j2pXz7fh/att-0Lw-USg-FYf4-4g-Krksde-Rm-Q4N58vdc-MXOJ-Q8OLBTglc.jpg',
+          theme: 'green',
+          name: 'V blox fruit',
+          handle: 'วีบล็อกฟุต',
+          description: '',
+          url: 'https://www.roblox.com/share?code=743a36ec185b814d9115dfdf2a413591&type=Server',
+        },
+        {
+          id: 'donate',
+          badgeText: 'DN',
+          iconSrc: 'https://i.postimg.cc/kM2PvP8g/att-i-q-Os-QQ1vpmq-C3ENQAec5M5u5Ta7Ft-VEp-Gb-Knehi2w.jpg',
+          theme: 'yellow',
+          name: 'Donate',
+          handle: 'โดเนท',
+          description: '',
+          url: 'https://easydonate.app/benztanaporn_19',
+        },
+        {
+          id: 'facebook',
+          badgeText: 'FB',
+          iconSrc: 'https://i.postimg.cc/4yR8ndD9/att-St-Lt-Jv-Zj4JL9WIOaeoyfa-UVE0enh-Ujhw-Verrr-Fta-FY0.jpg',
+          theme: 'blue',
+          name: 'Facebook',
+          handle: 'เฟสบุ๊ค',
+          description: '',
+          url: 'https://www.facebook.com/share/1A4TFKtA6C/?mibextid=wwXIfr',
+        },
+        {
+          id: 'tiktok',
+          badgeText: 'TT',
+          iconSrc: 'https://i.postimg.cc/5Nx3rZbc/att-Dz9FWFUd-X4Rfd-Jf4Vz-Z2qr1Ahy-Hvaiar1b-QSAfx-Tz0g.jpg',
+          theme: 'brown',
+          name: 'TikTok',
+          handle: 'ติ๊กต๊อก',
+          description: '',
+          url: 'https://www.tiktok.com/@benzbz_91?_r=1&_t=ZS-9CSbvHxNXiz',
+        },
+      ],
+    };
+
+    // Deep clone helper for clean immutable state updates
+    function cloneConfig(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    let shopConfig = cloneConfig(DEFAULT_CONFIG);
+    let draftChannels = [];
+    let resetConfirmPending = false;
+
+    // Cloud storage references (activated automatically when environment config is present)
+    let db = null;
+    let currentUser = null;
+    let settingsDocRef = null;
+    let isCloudReady = false;
+
+    /* -------------------- Toast Helper (No alert()) -------------------- */
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toastEl = document.getElementById('toastBox');
+      if (!toastEl) return;
+
+      toastEl.textContent = message;
+      toastEl.classList.remove('toast-hidden');
+      toastEl.classList.add('toast-visible');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('toast-visible');
+        toastEl.classList.add('toast-hidden');
+      }, 3200);
+    }
+
+    /* -------------------- Safe Image Loader with Fallback -------------------- */
+    function applyOptionalImage(src, imgId, fallbackId) {
+      const imgEl = document.getElementById(imgId);
+      const fallbackEl = document.getElementById(fallbackId);
+      if (!imgEl || !fallbackEl) return;
+
+      const cleanSrc = typeof src === 'string' ? src.trim() : '';
+      if (!cleanSrc) {
+        imgEl.classList.add('hidden');
+        imgEl.removeAttribute('src');
+        fallbackEl.classList.remove('hidden');
+        return;
+      }
+
+      imgEl.onload = () => {
+        imgEl.classList.remove('hidden');
+        fallbackEl.classList.add('hidden');
+      };
+      imgEl.onerror = () => {
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+      };
+      imgEl.src = cleanSrc;
+    }
+
+    /* -------------------- Gallery Image Importer & Smart Compressor -------------------- */
+    function readAndCompressGalleryImage(file, maxDim = 320, preserveAlpha = false) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('กรุณาเลือกไฟล์รูปภาพเท่านั้น'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.clearRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+
+              // Use WebP (compact + supports transparency) or JPEG for wide banners
+              let dataUrl = '';
+              if (preserveAlpha) {
+                dataUrl = canvas.toDataURL('image/webp', 0.82);
+                if (!dataUrl.startsWith('data:image/webp')) {
+                  dataUrl = canvas.toDataURL('image/png');
+                }
+              } else {
+                dataUrl = canvas.toDataURL('image/jpeg', 0.80);
+              }
+              resolve(dataUrl);
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.onerror = () => reject(new Error('ไม่สามารถอ่านไฟล์รูปภาพนี้ได้'));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error('ไม่สามารถเปิดไฟล์จากคลังได้'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* -------------------- Safe URL Validator -------------------- */
+    function isValidVerifiedUrl(url) {
+      if (typeof url !== 'string' || !url.trim()) return false;
+      try {
+        const parsed = new URL(url.trim());
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch (err) {
+        return false;
+      }
+    }
+
+    /* -------------------- Render Entire Page from shopConfig -------------------- */
+    function renderPage() {
+      // 1. Document title & Shop Header
+      const shopName = shopConfig.shop?.name || DEFAULT_CONFIG.shop.name;
+      document.title = `${shopName} — ช่องทางการติดต่อร้าน`;
+
+      const nameEl = document.getElementById('shopNameHeading');
+      if (nameEl) nameEl.textContent = shopName;
+
+      const openTextEl = document.getElementById('shopOpenText');
+      if (openTextEl) openTextEl.textContent = shopConfig.shop?.openBadge || 'OPEN';
+
+      const taglineEl = document.getElementById('shopTagline');
+      if (taglineEl) taglineEl.textContent = shopConfig.shop?.tagline || '';
+      // 2. Images (Logo, Banner, Music Disc defaults to Logo when musicCoverSrc is empty)
+      const resolvedLogoSrc = shopConfig.assets?.logoSrc || '';
+      const resolvedDiscSrc = (shopConfig.assets?.musicCoverSrc || '').trim() || resolvedLogoSrc;
+      applyOptionalImage(resolvedLogoSrc, 'shopLogoImg', 'shopLogoFallback');
+      applyOptionalImage(shopConfig.assets?.bannerSrc, 'shopBannerImg', 'shopBannerFallback');
+      applyOptionalImage(resolvedDiscSrc, 'musicCoverImg', 'musicCoverFallback');
+
+      // 3. Watermark
+      applyWatermark(shopConfig.assets?.watermarkSrc);
+
+      // 4. Separate Contact Channel Buttons
+      renderContactChannels();
+
+      // 5. Admin Hours Card
+      const hoursEl = document.getElementById('adminHoursText');
+      if (hoursEl) hoursEl.textContent = shopConfig.adminHours?.hoursText || '';
+
+      const statusEl = document.getElementById('adminStatusText');
+      if (statusEl) statusEl.textContent = shopConfig.adminHours?.statusText || '';
+
+      // 6. Sync audio URL if changed
+      syncAudioSource();
+    }
+
+    /* -------------------- Render Standalone Contact Channel Buttons -------------------- */
+    function renderContactChannels() {
+      const listEl = document.getElementById('contactChannelList');
+      if (!listEl) return;
+
+      listEl.innerHTML = '';
+
+      const channels = Array.isArray(shopConfig.channels) ? shopConfig.channels : [];
+
+      if (channels.length === 0) {
+        const emptyBox = document.createElement('div');
+        emptyBox.className = 'earth-card rounded-[22px] p-5 text-center text-sm text-earth-muted';
+        emptyBox.textContent = 'ยังไม่มีช่องทางการติดต่อ — กดปุ่มฟันเฟืองด้านบนเพื่อเพิ่มช่องทางได้ทันที';
+        listEl.appendChild(emptyBox);
+        return;
+      }
+
+      channels.forEach((channel) => {
+        const theme = THEME_STYLES[channel.theme] || THEME_STYLES.green;
+        const hasUrl = isValidVerifiedUrl(channel.url);
+
+        // Each channel is its own separate interactive button-card matching the 4 reference color swatches
+        const cardBtn = document.createElement(hasUrl ? 'a' : 'button');
+        cardBtn.setAttribute('role', 'listitem');
+        cardBtn.className =
+          `channel-card-btn ${theme.cardBg} border-[1.5px] ${theme.cardBorder} border-l-[5px] ${theme.accentBorder} w-full text-left rounded-[22px] shadow-card px-4 py-3.5 sm:px-5 sm:py-4 flex flex-wrap min-[360px]:flex-nowrap items-center justify-between gap-3 sm:gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#365b78] cursor-pointer`;
+        cardBtn.setAttribute('aria-label', `เปิดช่องทาง ${channel.name} (${channel.handle || ''})`);
+
+        if (hasUrl) {
+          cardBtn.href = channel.url.trim();
+          cardBtn.target = '_blank';
+          cardBtn.rel = 'noopener noreferrer';
+        } else {
+          cardBtn.type = 'button';
+          cardBtn.addEventListener('click', () => {
+            showToast(`ยังไม่ได้ใส่ลิงก์ URL ของ ${channel.name} — กดปุ่มฟันเฟืองด้านบนเพื่อเพิ่มลิงก์ได้เลย`);
+          });
+        }
+
+        // Left + Middle Info Group (wraps cleanly on narrow mobile screens without overlapping button)
+        const infoGroup = document.createElement('div');
+        infoGroup.className = 'flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1';
+
+        const iconBox = document.createElement('div');
+        iconBox.className =
+          `shrink-0 w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-2xl overflow-hidden ${theme.badgeBg} ${theme.badgeColor} font-bold text-[13px] sm:text-sm tracking-wide flex items-center justify-center select-none`;
+
+        const channelIconSrc = typeof channel.iconSrc === 'string' ? channel.iconSrc.trim() : '';
+        if (channelIconSrc) {
+          const iconImg = document.createElement('img');
+          iconImg.alt = `ไอคอน ${channel.name || ''}`;
+          iconImg.className = 'w-full h-full object-cover';
+          iconImg.src = channelIconSrc;
+          iconImg.onerror = () => {
+            iconImg.remove();
+            iconBox.textContent = channel.badgeText || 'GO';
+          };
+          iconBox.appendChild(iconImg);
+        } else {
+          iconBox.textContent = channel.badgeText || 'GO';
+        }
+
+        const textBox = document.createElement('div');
+        textBox.className = 'min-w-0 flex-1';
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = `text-[15px] sm:text-[16px] font-bold ${theme.titleColor || 'text-earth-ink'} leading-snug break-words`;
+        titleEl.textContent = channel.name || 'ช่องทางติดต่อ';
+
+        const handleEl = document.createElement('p');
+        handleEl.className = `text-[13px] sm:text-[14px] font-semibold ${theme.handleColor} leading-snug break-words`;
+        handleEl.textContent = channel.handle || '';
+
+        const descEl = document.createElement('p');
+        descEl.className = 'mt-0.5 text-[12px] sm:text-[13px] text-earth-muted leading-snug break-words';
+        descEl.textContent = channel.description || '';
+
+        textBox.appendChild(titleEl);
+        if (channel.handle) textBox.appendChild(handleEl);
+        if (channel.description) textBox.appendChild(descEl);
+
+        infoGroup.appendChild(iconBox);
+        infoGroup.appendChild(textBox);
+
+        // Right Capsule CTA Pill (Arrow badge removed per request)
+        const ctaPill = document.createElement('span');
+        ctaPill.className =
+          `shrink-0 inline-flex items-center justify-center px-4 sm:px-5 min-h-[38px] sm:min-h-[40px] rounded-full text-[12.5px] sm:text-[13.5px] font-semibold whitespace-nowrap ${theme.buttonClass}`;
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = 'กดเปิดช่องทาง';
+
+        ctaPill.appendChild(labelSpan);
+
+        cardBtn.appendChild(infoGroup);
+        cardBtn.appendChild(ctaPill);
+        listEl.appendChild(cardBtn);
+      });
+    }
+
+    /* -------------------- Watermark Loader -------------------- */
+    function applyWatermark(src) {
+      const layer = document.getElementById('watermarkLayer');
+      if (!layer) return;
+
+      const cleanSrc = typeof src === 'string' ? src.trim() : '';
+      if (!cleanSrc) {
+        layer.classList.remove('active');
+        layer.style.backgroundImage = '';
+        return;
+      }
+
+      const testImg = new Image();
+      testImg.onload = () => {
+        layer.style.backgroundImage = `url("${cleanSrc}")`;
+        layer.classList.add('active');
+      };
+      testImg.onerror = () => {
+        layer.classList.remove('active');
+        layer.style.backgroundImage = '';
+      };
+      testImg.src = cleanSrc;
+    }
+
+    /* =========================================================================
+     * MUSIC ENGINE: Auto-play on First Screen Tap
+     * - Supports YouTube links (default: If You - Sukid458) via YouTube IFrame API
+     * - Supports direct audio URLs (MP3/WAV) via HTML5 <audio>
+     * - Falls back cleanly to built-in chill Web Audio synth if external media is blocked
+     * ========================================================================= */
+    let isMusicPlaying = false;
+    let userManuallyPaused = false;
+    let audioCtx = null;
+    let synthInterval = null;
+    let synthGainNode = null;
+    let chordIndex = 0;
+
+    // YouTube Player State
+    let ytPlayer = null;
+    let ytApiRequested = false;
+    let isYtReady = false;
+    let activeYtVideoId = '';
+    let pendingYtAutoPlay = false;
+    let ytUsedFallbackId = false;
+
+    // Warm chill lo-fi chord progression fallback (Cmaj7 -> Am7 -> Fmaj7 -> G6)
+    const CHILL_CHORDS = [
+      [261.63, 329.63, 392.00, 493.88],
+      [220.00, 261.63, 329.63, 392.00],
+      [174.61, 220.00, 261.63, 329.63],
+      [196.00, 246.94, 329.63, 392.00],
+    ];
+
+    function extractYouTubeVideoId(url) {
+      if (typeof url !== 'string') return '';
+      const trimmed = url.trim();
+      if (!trimmed) return '';
+      const patterns = [
+        /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
+        /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+      ];
+      for (const regex of patterns) {
+        const match = trimmed.match(regex);
+        if (match && match[1]) return match[1];
+      }
+      return '';
+    }
+
+    function setMusicButtonVisual(playing) {
+      const btn = document.getElementById('musicToggleBtn');
+      if (!btn) return;
+      isMusicPlaying = playing;
+      btn.classList.toggle('is-playing', playing);
+      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+
+    function stopBuiltInSynth() {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+      if (synthGainNode && audioCtx) {
+        try {
+          synthGainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+          synthGainNode.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+        } catch (e) {
+          // Ignore safe ramp errors
+        }
+      }
+    }
+
+    function stopYouTubePlayer() {
+      pendingYtAutoPlay = false;
+      if (ytPlayer && isYtReady) {
+        try {
+          ytPlayer.pauseVideo();
+        } catch (e) {
+          // Ignore safe pause errors
+        }
+      }
+    }
+
+    function playChordPulse() {
+      if (!audioCtx || !synthGainNode || audioCtx.state !== 'running') return;
+      const now = audioCtx.currentTime;
+      const freqs = CHILL_CHORDS[chordIndex % CHILL_CHORDS.length];
+      chordIndex += 1;
+
+      freqs.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+
+        osc.type = idx === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        const startOffset = idx * 0.06;
+        noteGain.gain.setValueAtTime(0.0001, now + startOffset);
+        noteGain.gain.linearRampToValueAtTime(0.055, now + startOffset + 0.14);
+        noteGain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + 2.35);
+
+        osc.connect(noteGain);
+        noteGain.connect(synthGainNode);
+
+        osc.start(now + startOffset);
+        osc.stop(now + startOffset + 2.45);
+      });
+    }
+
+    async function startBuiltInSynth() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return false;
+
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+        synthGainNode = audioCtx.createGain();
+        synthGainNode.gain.value = 0.45;
+        synthGainNode.connect(audioCtx.destination);
+      }
+
+      if (audioCtx.state === 'suspended') {
+        await audioCtx.resume();
+      }
+
+      synthGainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+      synthGainNode.gain.setTargetAtTime(0.45, audioCtx.currentTime, 0.1);
+
+      if (synthInterval) clearInterval(synthInterval);
+      playChordPulse();
+      synthInterval = setInterval(playChordPulse, 2600);
+      return true;
+    }
+
+    function createOrUpdateYouTubePlayer(videoId) {
+      if (!videoId) return;
+      activeYtVideoId = videoId;
+
+      if (ytPlayer && isYtReady) {
+        try {
+          if (isMusicPlaying || pendingYtAutoPlay) {
+            ytPlayer.loadVideoById(videoId);
+          } else {
+            ytPlayer.cueVideoById(videoId);
+          }
+        } catch (e) {
+          // Ignore safe cue errors
+        }
+        return;
+      }
+
+      if (window.YT && typeof window.YT.Player === 'function') {
+        if (ytPlayer) return;
+        ytPlayer = new window.YT.Player('ytPlayerMount', {
+          height: '1',
+          width: '1',
+          videoId,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            loop: 1,
+            playlist: videoId,
+            modestbranding: 1,
+            playsinline: 1,
+            rel: 0,
+          },
+          events: {
+            onReady: (ev) => {
+              isYtReady = true;
+              try {
+                ev.target.setVolume(85);
+              } catch (e) {
+                // Ignore safe volume errors
+              }
+              if (pendingYtAutoPlay && !userManuallyPaused) {
+                pendingYtAutoPlay = false;
+                try {
+                  ev.target.unMute();
+                  ev.target.playVideo();
+                } catch (e) {
+                  // Fallback handled on next gesture
+                }
+              }
+            },
+            onStateChange: (ev) => {
+              if (!window.YT || !window.YT.PlayerState) return;
+              if (ev.data === window.YT.PlayerState.PLAYING) {
+                stopBuiltInSynth();
+                setMusicButtonVisual(true);
+              } else if (ev.data === window.YT.PlayerState.ENDED) {
+                try {
+                  ev.target.seekTo(0);
+                  ev.target.playVideo();
+                } catch (e) {
+                  // Ignore safe loop errors
+                }
+              } else if (ev.data === window.YT.PlayerState.PAUSED && userManuallyPaused) {
+                setMusicButtonVisual(false);
+              }
+            },
+            onError: async () => {
+              // If primary official YouTube ID blocks embed, auto-switch to backup If You - Sukid458 video
+              if (activeYtVideoId === DEFAULT_YT_PRIMARY_ID && !ytUsedFallbackId) {
+                ytUsedFallbackId = true;
+                activeYtVideoId = DEFAULT_YT_FALLBACK_ID;
+                try {
+                  ytPlayer.loadVideoById(DEFAULT_YT_FALLBACK_ID);
+                  return;
+                } catch (e) {
+                  // Continue to built-in fallback
+                }
+              }
+              // Graceful fallback to built-in music so user always hears audio on tap
+              if (!userManuallyPaused && (isMusicPlaying || pendingYtAutoPlay)) {
+                pendingYtAutoPlay = false;
+                const ok = await startBuiltInSynth();
+                if (ok) {
+                  setMusicButtonVisual(true);
+                  showToast('YouTube ถูกจำกัดในหน้าต่างนี้ กำลังเล่นดนตรีสำรอง');
+                }
+              }
+            },
+          },
+        });
+        return;
+      }
+
+      if (!ytApiRequested) {
+        ytApiRequested = true;
+        window.onYouTubeIframeAPIReady = () => {
+          createOrUpdateYouTubePlayer(activeYtVideoId || DEFAULT_YT_PRIMARY_ID);
+        };
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+    }
+
+    function syncAudioSource() {
+      const audio = document.getElementById('bgmAudio');
+      const customSrc = (shopConfig.assets?.audioSrc || '').trim();
+      const ytId = extractYouTubeVideoId(customSrc);
+
+      if (ytId) {
+        if (audio) {
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.setAttribute('data-active-src', '');
+        }
+        if (ytId !== activeYtVideoId) {
+          ytUsedFallbackId = false;
+          createOrUpdateYouTubePlayer(ytId);
+        }
+        return;
+      }
+
+      // Non-YouTube audio source (direct MP3/WAV or empty)
+      stopYouTubePlayer();
+      activeYtVideoId = '';
+
+      if (!audio) return;
+      const currentAttr = audio.getAttribute('data-active-src') || '';
+
+      if (customSrc !== currentAttr) {
+        audio.pause();
+        audio.setAttribute('data-active-src', customSrc);
+        if (customSrc) {
+          audio.src = customSrc;
+          audio.load();
+        } else {
+          audio.removeAttribute('src');
+        }
+        if (isMusicPlaying) {
+          stopBuiltInSynth();
+          startMusic(false);
+        }
+      }
+    }
+
+    async function startMusic(announce = true) {
+      const audio = document.getElementById('bgmAudio');
+      const customSrc = (shopConfig.assets?.audioSrc || '').trim();
+      const ytId = extractYouTubeVideoId(customSrc);
+
+      try {
+        if (ytId) {
+          if (audio) audio.pause();
+          stopBuiltInSynth();
+
+          if (ytPlayer && isYtReady) {
+            if (activeYtVideoId !== ytId) {
+              activeYtVideoId = ytId;
+              ytPlayer.loadVideoById(ytId);
+            }
+            ytPlayer.unMute();
+            ytPlayer.setVolume(85);
+            ytPlayer.playVideo();
+            setMusicButtonVisual(true);
+            const songMsg =
+              ytId === DEFAULT_YT_PRIMARY_ID || ytId === DEFAULT_YT_FALLBACK_ID
+                ? `กำลังเล่นเพลง ${DEFAULT_SONG_LABEL} (แตะแผ่นเสียงเพื่อพัก)`
+                : 'กำลังเล่นเพลงพื้นหลังของร้าน (แตะแผ่นเสียงเพื่อพัก)';
+            if (announce) showToast(songMsg);
+            return true;
+          } else {
+            // Queue auto-play immediately once YouTube IFrame Player finishes initializing
+            pendingYtAutoPlay = true;
+            createOrUpdateYouTubePlayer(ytId);
+            setMusicButtonVisual(true);
+            const songMsg =
+              ytId === DEFAULT_YT_PRIMARY_ID || ytId === DEFAULT_YT_FALLBACK_ID
+                ? `กำลังเริ่มเล่นเพลง ${DEFAULT_SONG_LABEL}...`
+                : 'กำลังเริ่มเล่นเพลงพื้นหลัง...';
+            if (announce) showToast(songMsg);
+            return true;
+          }
+        }
+
+        if (customSrc && audio) {
+          stopYouTubePlayer();
+          stopBuiltInSynth();
+          if (audio.getAttribute('data-active-src') !== customSrc) {
+            audio.setAttribute('data-active-src', customSrc);
+            audio.src = customSrc;
+          }
+          await audio.play();
+          setMusicButtonVisual(true);
+          if (announce) showToast('กำลังเล่นเพลงพื้นหลังของร้าน');
+          return true;
+        }
+
+        stopYouTubePlayer();
+        if (audio) audio.pause();
+        const started = await startBuiltInSynth();
+        if (started) {
+          setMusicButtonVisual(true);
+          if (announce) showToast('กำลังเล่นดนตรีพื้นหลังอัตโนมัติ (แตะแผ่นเสียงเพื่อพัก)');
+          return true;
+        }
+      } catch (err) {
+        if (customSrc) {
+          const fallbackOk = await startBuiltInSynth();
+          if (fallbackOk) {
+            setMusicButtonVisual(true);
+            if (announce) showToast('ไม่สามารถโหลดไฟล์เพลงจากลิงก์ได้ กำลังเล่นดนตรีสำรอง');
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function pauseMusic(announce = true) {
+      const audio = document.getElementById('bgmAudio');
+      if (audio) audio.pause();
+      stopYouTubePlayer();
+      stopBuiltInSynth();
+      setMusicButtonVisual(false);
+      if (announce) showToast('หยุดพักเพลงพื้นหลังแล้ว');
+    }
+
+    function initMusicController() {
+      const btn = document.getElementById('musicToggleBtn');
+      if (!btn) return;
+
+      // Pre-initialize YouTube player right on load so first tap triggers instant audio playback
+      const initialYtId = extractYouTubeVideoId(shopConfig.assets?.audioSrc || '');
+      if (initialYtId) {
+        createOrUpdateYouTubePlayer(initialYtId);
+      }
+
+      // Manual toggle on the circular music button
+      btn.addEventListener('click', async (event) => {
+        event.stopPropagation();
+        if (isMusicPlaying) {
+          userManuallyPaused = true;
+          pauseMusic(true);
+        } else {
+          userManuallyPaused = false;
+          await startMusic(true);
+        }
+      });
+
+      // Auto-play on first tap/click anywhere on the screen (trusted gesture events for iOS/iPadOS & Android)
+      let autoPlayInProgress = false;
+      const handleFirstTapAutoPlay = async (event) => {
+        if (isMusicPlaying || userManuallyPaused || autoPlayInProgress) return;
+        // Do not auto-trigger if user specifically tapped the music toggle button itself
+        if (event.target && event.target.closest('#musicToggleBtn')) return;
+
+        autoPlayInProgress = true;
+        const ok = await startMusic(true);
+        autoPlayInProgress = false;
+
+        if (ok) {
+          window.removeEventListener('pointerup', handleFirstTapAutoPlay, true);
+          window.removeEventListener('touchend', handleFirstTapAutoPlay, true);
+          window.removeEventListener('click', handleFirstTapAutoPlay, true);
+        }
+      };
+
+      window.addEventListener('pointerup', handleFirstTapAutoPlay, { capture: true, passive: true });
+      window.addEventListener('touchend', handleFirstTapAutoPlay, { capture: true, passive: true });
+      window.addEventListener('click', handleFirstTapAutoPlay, { capture: true, passive: true });
+    }
+
+    /* =========================================================================
+     * DIRECT ADMIN PANEL (ระบบหลังบ้านที่แก้ไขได้โดยตรง)
+     * ========================================================================= */
+    function renderAdminChannelsEditor() {
+      const container = document.getElementById('adminChannelsEditor');
+      if (!container) return;
+
+      container.innerHTML = '';
+
+      if (draftChannels.length === 0) {
+        container.innerHTML =
+          '<p class="text-xs text-earth-muted text-center py-3">ยังไม่มีรายการ กด "+ เพิ่มช่องทาง" เพื่อสร้างปุ่มใหม่</p>';
+        return;
+      }
+
+      draftChannels.forEach((ch, index) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-[#e5dac8] bg-[#fcfaf6] p-3 space-y-2.5';
+
+        const headerRow = document.createElement('div');
+        headerRow.className = 'flex items-center justify-between gap-2';
+
+        const badgeTitle = document.createElement('span');
+        badgeTitle.className = 'text-xs font-bold text-earth-brown';
+        badgeTitle.textContent = `ช่องทางที่ ${index + 1}`;
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'text-xs font-semibold text-red-600 hover:text-red-700 px-2 py-0.5 rounded-lg hover:bg-red-50';
+        delBtn.textContent = 'ลบช่องทาง';
+        delBtn.addEventListener('click', () => {
+          draftChannels.splice(index, 1);
+          renderAdminChannelsEditor();
+        });
+
+        headerRow.appendChild(badgeTitle);
+        headerRow.appendChild(delBtn);
+
+        const grid1 = document.createElement('div');
+        grid1.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2';
+
+        // Name
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.placeholder = 'ชื่อช่องทาง (เช่น LINE Official)';
+        nameInput.value = ch.name || '';
+        nameInput.className = 'px-2.5 py-1.5 rounded-lg border border-[#dcd0be] bg-white text-xs sm:text-sm';
+        nameInput.addEventListener('input', (e) => {
+          draftChannels[index].name = e.target.value;
+        });
+
+        // Badge Text
+        const badgeInput = document.createElement('input');
+        badgeInput.type = 'text';
+        badgeInput.placeholder = 'ตัวย่อไอคอน (เช่น LINE)';
+        badgeInput.maxLength = 6;
+        badgeInput.value = ch.badgeText || '';
+        badgeInput.className = 'px-2.5 py-1.5 rounded-lg border border-[#dcd0be] bg-white text-xs sm:text-sm';
+        badgeInput.addEventListener('input', (e) => {
+          draftChannels[index].badgeText = e.target.value;
+        });
+
+        // Theme Select (Green / Blue / Yellow / Brown)
+        const themeSelect = document.createElement('select');
+        themeSelect.className = 'px-2.5 py-1.5 rounded-lg border border-[#dcd0be] bg-white text-xs sm:text-sm';
+        Object.entries(THEME_STYLES).forEach(([key, val]) => {
+          const opt = document.createElement('option');
+          opt.value = key;
+          opt.textContent = val.label;
+          if ((ch.theme || 'green') === key) opt.selected = true;
+          themeSelect.appendChild(opt);
+        });
+        themeSelect.addEventListener('change', (e) => {
+          draftChannels[index].theme = e.target.value;
+        });
+
+        grid1.appendChild(nameInput);
+        grid1.appendChild(badgeInput);
+        grid1.appendChild(themeSelect);
+
+        const grid2 = document.createElement('div');
+        grid2.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+
+        // Handle
+        const handleInput = document.createElement('input');
+        handleInput.type = 'text';
+        handleInput.placeholder = 'ชื่อบัญชี (เช่น @benz.tanaporn)';
+        handleInput.value = ch.handle || '';
+        handleInput.className = 'px-2.5 py-1.5 rounded-lg border border-[#dcd0be] bg-white text-xs sm:text-sm';
+        handleInput.addEventListener('input', (e) => {
+          draftChannels[index].handle = e.target.value;
+        });
+
+        // Verified URL
+        const urlInput = document.createElement('input');
+        urlInput.type = 'url';
+        urlInput.placeholder = 'ลิงก์ URL จริง (https://...)';
+        urlInput.value = ch.url || '';
+        urlInput.className = 'px-2.5 py-1.5 rounded-lg border border-[#dcd0be] bg-white text-xs sm:text-sm';
+        urlInput.addEventListener('input', (e) => {
+          draftChannels[index].url = e.target.value;
+        });
+
+        grid2.appendChild(handleInput);
+        grid2.appendChild(urlInput);
+
+        // Description
+        const descInput = document.createElement('input');
+        descInput.type = 'text';
+        descInput.placeholder = 'คำอธิบายสั้นๆ';
+        descInput.value = ch.description || '';
+        descInput.className = 'w-full px-2.5 py-1.5 rounded-lg border border-[#dcd0be] bg-white text-xs sm:text-sm';
+        descInput.addEventListener('input', (e) => {
+          draftChannels[index].description = e.target.value;
+        });
+
+        // Channel Icon Image Row (URL or Import from Gallery + Live Preview + Clear)
+        const iconRow = document.createElement('div');
+        iconRow.className = 'flex items-center gap-2 pt-0.5';
+
+        const previewBox = document.createElement('div');
+        previewBox.className = 'shrink-0 w-9 h-9 rounded-xl overflow-hidden border border-[#dcd0be] bg-white flex items-center justify-center text-[11px] font-bold text-earth-muted';
+        const updateIconPreview = (srcVal) => {
+          previewBox.innerHTML = '';
+          const clean = (srcVal || '').trim();
+          if (clean) {
+            const imgPrev = document.createElement('img');
+            imgPrev.src = clean;
+            imgPrev.alt = 'พรีวิวไอคอน';
+            imgPrev.className = 'w-full h-full object-cover';
+            imgPrev.onerror = () => {
+              previewBox.textContent = draftChannels[index].badgeText || 'IMG';
+            };
+            previewBox.appendChild(imgPrev);
+          } else {
+            previewBox.textContent = draftChannels[index].badgeText || 'รูป';
+          }
+        };
+        updateIconPreview(ch.iconSrc);
+
+        const iconUrlInput = document.createElement('input');
+        iconUrlInput.type = 'text';
+        iconUrlInput.placeholder = 'รูปไอคอนช่องทาง (URL หรือนำเข้าจากคลัง)';
+        iconUrlInput.value = ch.iconSrc || '';
+        iconUrlInput.className = 'min-w-0 flex-1 px-2.5 py-1.5 rounded-lg border border-[#dcd0be] bg-white text-xs sm:text-sm';
+        iconUrlInput.addEventListener('input', (e) => {
+          draftChannels[index].iconSrc = e.target.value;
+          updateIconPreview(e.target.value);
+        });
+
+        const galleryLabel = document.createElement('label');
+        galleryLabel.className = 'shrink-0 cursor-pointer px-2.5 py-1.5 rounded-lg bg-[#e4eed8] hover:bg-[#d7e5c6] text-[#425e2e] text-xs font-semibold transition-colors whitespace-nowrap';
+        galleryLabel.textContent = 'คลังรูป';
+
+        const galleryFileInput = document.createElement('input');
+        galleryFileInput.type = 'file';
+        galleryFileInput.accept = 'image/*';
+        galleryFileInput.className = 'hidden';
+        galleryFileInput.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const compressed = await readAndCompressGalleryImage(file, 200, true);
+            draftChannels[index].iconSrc = compressed;
+            iconUrlInput.value = compressed;
+            updateIconPreview(compressed);
+            showToast(`นำเข้ารูปไอคอน ${draftChannels[index].name || 'ช่องทาง'} เรียบร้อยแล้ว`);
+          } catch (err) {
+            showToast(err.message || 'ไม่สามารถนำเข้ารูปภาพได้');
+          } finally {
+            e.target.value = '';
+          }
+        });
+        galleryLabel.appendChild(galleryFileInput);
+
+        const clearIconBtn = document.createElement('button');
+        clearIconBtn.type = 'button';
+        clearIconBtn.className = 'shrink-0 px-2 py-1.5 rounded-lg bg-[#f2efe6] hover:bg-[#e6dfd1] text-earth-muted text-xs font-medium';
+        clearIconBtn.textContent = 'ล้างรูป';
+        clearIconBtn.addEventListener('click', () => {
+          draftChannels[index].iconSrc = '';
+          iconUrlInput.value = '';
+          updateIconPreview('');
+        });
+
+        iconRow.appendChild(previewBox);
+        iconRow.appendChild(iconUrlInput);
+        iconRow.appendChild(galleryLabel);
+        iconRow.appendChild(clearIconBtn);
+
+        card.appendChild(headerRow);
+        card.appendChild(grid1);
+        card.appendChild(grid2);
+        card.appendChild(descInput);
+        card.appendChild(iconRow);
+        container.appendChild(card);
+      });
+    }
+
+    function openAdminModal() {
+      const backdrop = document.getElementById('adminModalBackdrop');
+      if (!backdrop) return;
+
+      // Populate form fields with current shopConfig
+      document.getElementById('editShopName').value = shopConfig.shop?.name || '';
+      document.getElementById('editOpenBadge').value = shopConfig.shop?.openBadge || 'OPEN';
+      document.getElementById('editTagline').value = shopConfig.shop?.tagline || '';
+      document.getElementById('editLogoSrc').value = shopConfig.assets?.logoSrc || '';
+      document.getElementById('editBannerSrc').value = shopConfig.assets?.bannerSrc || '';
+      document.getElementById('editAudioSrc').value = shopConfig.assets?.audioSrc || '';
+      document.getElementById('editMusicCoverSrc').value = shopConfig.assets?.musicCoverSrc || '';
+      document.getElementById('editWatermarkSrc').value = shopConfig.assets?.watermarkSrc || '';
+      document.getElementById('editHoursText').value = shopConfig.adminHours?.hoursText || '';
+      document.getElementById('editStatusText').value = shopConfig.adminHours?.statusText || '';
+
+      draftChannels = cloneConfig(shopConfig.channels || []);
+      renderAdminChannelsEditor();
+
+      resetConfirmPending = false;
+      const resetBtn = document.getElementById('resetDefaultBtn');
+      if (resetBtn) resetBtn.textContent = 'รีเซ็ตค่าเริ่มต้น';
+
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeAdminModal() {
+      const backdrop = document.getElementById('adminModalBackdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+      resetConfirmPending = false;
+    }
+
+    async function saveConfigToCloudOrMemory(newConfig) {
+      shopConfig = cloneConfig(newConfig);
+      renderPage();
+
+      // Save to Firestore if authenticated & cloud storage is active
+      if (isCloudReady && currentUser && settingsDocRef) {
+        try {
+          await setDoc(settingsDocRef, {
+            payload: JSON.stringify(shopConfig),
+            updatedAt: Date.now(),
+          });
+          showToast('บันทึกข้อมูลและอัปเดตหน้าเว็บเรียบร้อยแล้ว');
+          return;
+        } catch (err) {
+          showToast('อัปเดตหน้าเว็บแล้ว (ไม่สามารถซิงก์ข้อมูลคลาวด์ในขณะนี้)');
+          return;
+        }
+      }
+
+      showToast('อัปเดตข้อมูลบนหน้าเว็บเรียบร้อยแล้ว');
+    }
+
+    function initAdminPanel() {
+      const openBtn = document.getElementById('openAdminBtn');
+      const closeBtn = document.getElementById('closeAdminBtn');
+      const cancelBtn = document.getElementById('cancelAdminBtn');
+      const backdrop = document.getElementById('adminModalBackdrop');
+      const addChannelBtn = document.getElementById('addChannelBtn');
+      const saveBtn = document.getElementById('saveAdminBtn');
+      const resetBtn = document.getElementById('resetDefaultBtn');
+
+      openBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openAdminModal();
+      });
+
+      closeBtn?.addEventListener('click', closeAdminModal);
+      cancelBtn?.addEventListener('click', closeAdminModal);
+
+      backdrop?.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeAdminModal();
+      });
+
+      addChannelBtn?.addEventListener('click', () => {
+        const themes = ['green', 'blue', 'yellow', 'brown'];
+        draftChannels.push({
+          id: `ch_${Date.now()}`,
+          badgeText: 'NEW',
+          iconSrc: '',
+          theme: themes[draftChannels.length % themes.length],
+          name: 'ช่องทางใหม่',
+          handle: '@benz.tanaporn',
+          description: 'แตะเพื่อติดต่อสอบถาม',
+          url: '',
+        });
+        renderAdminChannelsEditor();
+      });
+
+      // Bind all static gallery file inputs (Logo, Banner, Music Cover, Watermark)
+      document.querySelectorAll('.gallery-file-input').forEach((inputEl) => {
+        inputEl.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const targetId = inputEl.getAttribute('data-target');
+          const maxDim = Number(inputEl.getAttribute('data-maxdim')) || 320;
+          const preserveAlpha = inputEl.getAttribute('data-alpha') === 'true';
+          const targetInput = document.getElementById(targetId);
+
+          try {
+            const compressed = await readAndCompressGalleryImage(file, maxDim, preserveAlpha);
+            if (targetInput) {
+              targetInput.value = compressed;
+            }
+            showToast('นำเข้ารูปภาพจากคลังเรียบร้อยแล้ว (กดบันทึกเพื่อใช้งาน)');
+          } catch (err) {
+            showToast(err.message || 'ไม่สามารถนำเข้ารูปภาพได้');
+          } finally {
+            e.target.value = '';
+          }
+        });
+      });
+
+      saveBtn?.addEventListener('click', async () => {
+        const updated = {
+          shop: {
+            name: document.getElementById('editShopName').value.trim() || DEFAULT_CONFIG.shop.name,
+            openBadge: document.getElementById('editOpenBadge').value.trim() || 'OPEN',
+            tagline: document.getElementById('editTagline').value.trim(),
+          },
+          assets: {
+            logoSrc: document.getElementById('editLogoSrc').value.trim(),
+            bannerSrc: document.getElementById('editBannerSrc').value.trim(),
+            audioSrc: document.getElementById('editAudioSrc').value.trim(),
+            musicCoverSrc: document.getElementById('editMusicCoverSrc').value.trim(),
+            cartDecorSrc: shopConfig.assets?.cartDecorSrc || '',
+            watermarkSrc: document.getElementById('editWatermarkSrc').value.trim(),
+          },
+          adminHours: {
+            hoursText: document.getElementById('editHoursText').value.trim(),
+            statusText: document.getElementById('editStatusText').value.trim(),
+          },
+          channels: cloneConfig(draftChannels),
+        };
+
+        await saveConfigToCloudOrMemory(updated);
+        closeAdminModal();
+      });
+
+      // Safe 2-step reset button (Never uses confirm())
+      resetBtn?.addEventListener('click', async () => {
+        if (!resetConfirmPending) {
+          resetConfirmPending = true;
+          resetBtn.textContent = 'กดอีกครั้งเพื่อยืนยันรีเซ็ต';
+          return;
+        }
+        resetConfirmPending = false;
+        resetBtn.textContent = 'รีเซ็ตค่าเริ่มต้น';
+        await saveConfigToCloudOrMemory(DEFAULT_CONFIG);
+        closeAdminModal();
+      });
+    }
+
+    /* =========================================================================
+     * CLOUD PERSISTENCE INITIALIZATION (Firestore — Strict Rules 1, 2, 3)
+     * - Runs automatically when __firebase_config is available in the environment
+     * - Falls back cleanly to in-memory state if opened offline
+     * ========================================================================= */
+    async function initCloudSync() {
+      const syncLabel = document.getElementById('adminSyncStatus');
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          if (syncLabel) {
+            syncLabel.textContent = 'แก้ไขข้อมูลหน้าเว็บได้ทันที (โหมดใช้งานในหน้าปัจจุบัน)';
+          }
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST and await before any Firestore operation
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        // RULE 1: Strict public data path under /artifacts/{appId}/public/data/{collectionName}
+        settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'shopSettings', 'main');
+        isCloudReady = true;
+
+        if (syncLabel) {
+          syncLabel.textContent = 'เชื่อมต่อระบบบันทึกข้อมูลออนไลน์แล้ว — แก้ไขและบันทึกได้ทันที';
+        }
+
+        // RULE 2: Simple document listener with mandatory error callback
+        onSnapshot(
+          settingsDocRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              const data = snapshot.data();
+              if (data && typeof data.payload === 'string') {
+                try {
+                  const parsed = JSON.parse(data.payload);
+                  if (parsed && parsed.shop && parsed.assets) {
+                    shopConfig = parsed;
+                    renderPage();
+                  }
+                } catch (parseErr) {
+                  // Ignore malformed saved payload
+                }
+              }
+            }
+          },
+          () => {
+            // Silent graceful fallback if permission/network error occurs
+            isCloudReady = false;
+          }
+        );
+      } catch (err) {
+        isCloudReady = false;
+      }
+    }
+
+    /* -------------------- Page Initialization -------------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPage();
+      initMusicController();
+      initAdminPanel();
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
